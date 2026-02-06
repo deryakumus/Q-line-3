@@ -1,0 +1,293 @@
+/* ===== GENEL ===== */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  background-color: #FFF8E1;
+  color: #3E2723;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Full ekran için */
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #3E2723;
+  color: #FFF8E1;
+}
+
+.logo {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+}
+
+.nav-links a {
+  color: #FFF8E1;
+  text-decoration: none;
+  margin-left: 1.5rem;
+}
+
+/* ===== HERO ===== */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem;
+  gap: 2rem;
+  flex: 1; /* Full ekran hissi için */
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h1 {
+  font-size: 2rem;
+}
+
+.hero-text button {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  background-color: #3E2723;
+  color: #FFF8E1;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 10px;
+  height: auto;
+}
+
+/* ===== SERVICES ===== */
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.service-card {
+  background-color: #D7CCC8;
+  padding: 2rem;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: transform 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+}
+
+/* ===== PRICING ===== */
+.pricing {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  flex-wrap: wrap;
+}
+
+.plan {
+  background-color: #D7CCC8;
+  border-radius: 10px;
+  padding: 1.5rem;
+  width: 250px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.plan:hover {
+  transform: translateY(-5px);
+}
+
+.plan span {
+  display: block;
+  margin-top: 1rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: #3E2723;
+  color: #FFF8E1;
+  margin-top: auto; /* Her zaman en aşağıda */
+}
+
+/* ===== TEAM PAGE ===== */
+.team-hero {
+  text-align: center;
+  padding: 50px 20px;
+  background: #f5efe6;
+}
+
+.team-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px;
+  flex-wrap: wrap;
+}
+
+.team-card {
+  width: 220px;
+  height: 280px;
+  perspective: 1000px;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s ease;
+  transform-style: preserve-3d;
+}
+
+.team-card:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.card-front img {
+  width: 100%;
+  height: 160px;      
+  object-fit: cover; 
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  padding: 20px;
+}
+
+.card-back-text {
+  background-color: #7a4a2e;
+  color: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.card-back-text ul {
+  list-style: disc;
+  padding-left: 18px;
+  margin: 0;
+  text-align: left;
+}
+
+.card-back-text li {
+  margin-bottom: 6px;
+}
+
+.badge {
+  margin-top: 15px;
+  padding: 10px;
+  background: #6f4e37;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 13px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: 0.4s;
+}
+
+.highlight:hover .badge {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.badge a {
+  color: #ffe6c9;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .hero {
+    flex-direction: column;
+  }
+
+  .hero-image {
+    order: -1;
+  }
+
+  .services {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav-links a {
+    margin: 0.5rem 0;
+  }
+
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-text h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero-text button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-text h1 {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  .hero {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .hero-image img {
+    max-width: 100%;
+    height: auto;
+  }
+}
